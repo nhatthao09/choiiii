@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>đi chơi nè bà dà</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- Nhạc iOS play -->
+<script>
+  document.addEventListener("click", () => {
+    const music = document.getElementById("music");
+    if (music.paused) {
+      music.play();
+    }
+  }, { once: true });
+</script>
+
+<!-- Mưa tim -->
+<div class="heart-container" id="heart-container"></div>
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+    heart.style.opacity = Math.random();
+    document.getElementById("heart-container").appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+<body>
+  <audio id="music" src="nhac1.mp3" autoplay loop></audio>
+
+ <section class="page active" id="page1">
+  <h2>Hello chị dà eeeeeee có này cho chị nè...</h2>
+  <img src="image/echxanh.jpg" alt="Ếch xanh cute" class="frog" />
+  <button onclick="nextPage(2)">Ấn tiếp tục đi</button>
+</section>
+    <section class="page" id="page2">
+      <h2>21 nì đi coi phim nha bà dà 22 cũng được tại có cu shin em thích</h2>
+      <div class="option-grid">
+        <div class="option" onclick="chonPhim('chốt đơn')">
+          <img src="phim/chốt đơn.jpg" alt="Chốt đơn" />
+          <p>Chốt đơn</p>
+        </div>
+        <div class="option" onclick="chonPhim('shin')">
+          <img src="phim/shin.jpg" alt="Shin" />
+          <p>Shin</p>
+        </div>
+      </div>
+      <button onclick="nextPage(3)">Chọn xong rồi nè</button>
+    </section>
+
+    <section class="page" id="page3">
+      <h2>Chị muốn ăn gì sau phim ta?</h2>
+      <div class="option-grid">
+        <div class="option" onclick="chonMon('bò cuốn lá lốt')">
+          <img src="món ăn/bò cuốn lá lốt.png" alt="Bò cuốn lá lốt" />
+          <p>Bò cuốn lá lốt</p>
+        </div>
+        <div class="option" onclick="chonMon('bún bò')">
+          <img src="món ăn/bún bò.jpg" alt="Bún bò" />
+          <p>Bún bò</p>
+        </div>
+        <div class="option" onclick="chonMon('bún thái')">
+          <img src="món ăn/bún thái.jpg" alt="Bún thái" />
+          <p>Bún thái</p>
+        </div>
+        <div class="option" onclick="chonMon('đồ nướng')">
+          <img src="món ăn/đồ nướng.jpg" alt="Đồ nướng" />
+          <p>Đồ nướng</p>
+        </div>
+        <div class="option" onclick="chonMon('lẩu')">
+          <img src="món ăn/lẩu.jpeg" alt="Lẩu" />
+          <p>Lẩu</p>
+        </div>
+        <div class="option" onclick="chonMon('phở')">
+          <img src="món ăn/phở.jpg" alt="Phở" />
+          <p>Phở</p>
+        </div>
+      </div>
+      <button onclick="nextPage(4)">No rồi nè</button>
+    </section>
+
+    <section class="page" id="page4">
+      <h2>Uống gì sau khi ăn đây ta?</h2>
+      <div class="option-grid">
+        <div class="option" onclick="chonQuan('D\'latcha')">
+          <img src="cf/D'latcha.jpg" alt="D'latcha" />
+          <p>D'latcha</p>
+        </div>
+        <div class="option" onclick="chonQuan('neverland')">
+          <img src="cf/neverland.jpg" alt="neverland" />
+          <p>neverland</p>
+        </div>
+        <div class="option" onclick="chonQuan('Ngụ Ngôn Quán')">
+          <img src="cf/Ngụ Ngôn Quán.jpg" alt="Ngụ Ngôn Quán" />
+          <p>Ngụ Ngôn Quán</p>
+        </div>
+        <div class="option" onclick="chonQuan('Cf sân thượng')">
+          <img src="cf/cf sân thượng.jpg" alt="Cf sân thượng" />
+          <p>Cf sân thượng</p>
+        </div>
+      </div>
+      <button onclick="nextPage(5)">Cám ơn chị dà đã hợp tác</button>
+    </section>
+
+   <section class="page" id="page5">
+  <h2>Kết quả nè chị!</h2>
+  <img src="image/meo2.gif" alt="Meo cute" class="meo2">
+  <p id="ketqua"></p>
+    <div id="heart-container-page5"></div>
+  </div>
+</section>
+  <script src="script.js"></script>
+</body>
+</html>
